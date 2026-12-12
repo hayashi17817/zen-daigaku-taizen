@@ -6,7 +6,7 @@
     "dev": "concurrently -n server,client -c cyan,green \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "node --import tsx --watch src/server/index.ts",
     "dev:client": "vite",
-    "build": "vite build && tsup src/server/index.ts --format esm --out-dir dist/server",
+    "build": "vite build && tsup src/server/index.ts --format esm --out-dir dist/server --packages=external",
     "start": "NODE_ENV=production node dist/server/index.js",
     "db:push": "drizzle-kit push",
     "test": "vitest run"
