@@ -1,0 +1,31 @@
+name: Turn Progression Cron
+
+on:
+  schedule:
+    # 30分ごとに実行（UTC基準、毎時00分と30分）
+    - cron: "*/30 * * * *"
+  # GitHubの画面から手動でも即テスト実行できるようにする
+  workflow_dispatch:
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Turn Update on Render
+        env:
+          APP_URL: ${{ secrets.RENDER_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          echo "Requesting turn tick at $(date -u)"
+          curl --fail --show-error --silent \
+            --request POST \
+            --url "${APP_URL}/api/system/tick?worldId=1" \
+            --header "Authorization: Bearer ${CRON_SECRET}" \
+            --header "Content-Type: application/json" \
+            --max-time 65 \
+            --retry 2 \
+            --retry-delay 15 \
+            --retry-all-errors
+          echo ""
+          echo "Turn tick completed successfully."

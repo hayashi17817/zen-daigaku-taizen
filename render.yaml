@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: zen-daigaku-taizen
+    runtime: node
+    plan: free
+    region: singapore # 日本から最もレイテンシが低いアジアリージョン
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/game/state
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Renderの画面上でNeonの接続URLを入力
+      - key: CRON_SECRET
+        generateValue: true # Renderが安全なランダム文字列を自動生成
